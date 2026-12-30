@@ -1,0 +1,17 @@
+.page-content {
+  min-height: calc(100vh - 76px);
+  padding: 100px 24px;
+  text-align: center;
+  background: #0f172a;
+  color: white;
+
+  h1 {
+    font-size: 42px;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: #a78bfa;
+    font-size: 20px;
+  }
+}

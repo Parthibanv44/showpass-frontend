@@ -1,0 +1,30 @@
+<p>header works!</p>
+<header class="main-header">
+  <div class="header-container">
+
+    <!-- Brand -->
+    <a class="brand" routerLink="/">
+      <span class="brand-icon">S</span>
+      <span class="brand-name">ShowPass</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+
+      <a routerLink="/events" routerLinkActive="active">
+        Explore Events
+      </a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <a class="login-btn" routerLink="/login">Login</a>
+      <a class="signup-btn" routerLink="/register">Sign Up</a>
+    </div>
+
+  </div>
+</header>
