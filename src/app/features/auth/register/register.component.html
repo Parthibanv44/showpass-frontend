@@ -1,0 +1,135 @@
+<div class="register-page">
+  <div class="register-container">
+    <div class="register-brand">
+      <h1>Show<span>Pass</span></h1>
+      <p>Discover experiences. Create memories.</p>
+    </div>
+
+    <div class="register-card">
+      <div class="register-heading">
+        <h2>Create your account</h2>
+        <p>Join ShowPass and discover amazing events.</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+          />
+
+          @if (
+            registerForm.controls.name.touched &&
+            registerForm.controls.name.hasError("required")
+          ) {
+            <small>Name is required.</small>
+          }
+
+          @if (
+            registerForm.controls.name.touched &&
+            registerForm.controls.name.hasError("minlength")
+          ) {
+            <small>Name must contain at least 2 characters.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+          />
+
+          @if (
+            registerForm.controls.email.touched &&
+            registerForm.controls.email.invalid
+          ) {
+            <small>Enter a valid email address.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Minimum 8 characters"
+            autocomplete="new-password"
+          />
+
+          <div class="password-hint">
+            <p>Password must contain:</p>
+
+            <ul>
+              <li [class.valid]="hasMinLength">8–64 characters</li>
+
+              <li [class.valid]="hasUppercase">
+                At least one uppercase letter (A–Z)
+              </li>
+
+              <li [class.valid]="hasLowercase">
+                At least one lowercase letter (a–z)
+              </li>
+
+              <li [class.valid]="hasNumber">At least one number (0–9)</li>
+
+              <li [class.valid]="hasSpecialCharacter">
+                At least one special character (&#64;#$%^&amp;+=!)
+              </li>
+            </ul>
+          </div>
+
+          @if (
+            registerForm.controls.password.touched &&
+            registerForm.controls.password.hasError("pattern")
+          ) {
+            <small>Password doesn't meet the required format.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            placeholder="Re-enter your password"
+            autocomplete="new-password"
+          />
+
+          @if (
+            registerForm.controls.confirmPassword.touched &&
+            registerForm.hasError("passwordMismatch")
+          ) {
+            <small>Passwords do not match.</small>
+          }
+        </div>
+
+        @if (errorMessage) {
+          <div class="error-message">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <button type="submit" class="register-button" [disabled]="isLoading">
+          {{ isLoading ? "Creating account..." : "Create Account" }}
+        </button>
+      </form>
+
+      <div class="login-link">
+        <span>Already have an account?</span>
+        <a routerLink="/login">Sign in</a>
+      </div>
+    </div>
+
+    <p class="register-footer">© 2026 ShowPass. All rights reserved.</p>
+  </div>
+</div>

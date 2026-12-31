@@ -1,0 +1,105 @@
+<div class="payment-page">
+  <div class="payment-container">
+    <div class="payment-brand">
+      <h1>Show<span>Pass</span></h1>
+      <p>Secure payment experience</p>
+    </div>
+
+    @if (isLoading) {
+      <div class="payment-card">Loading payment details...</div>
+    } @else if (errorMessage && !payment) {
+      <div class="payment-error">
+        {{ errorMessage }}
+      </div>
+    } @else if (payment) {
+      <div class="payment-card">
+        <div class="payment-header">
+          <div>
+            <h2>Payment checkout</h2>
+            <p>Review your payment details.</p>
+          </div>
+
+          <span class="demo-badge">DEMO</span>
+        </div>
+
+        <div class="payment-amount">
+          <span>Amount payable</span>
+
+          <h1>
+            {{
+              payment.amount | currency: payment.currency : "symbol" : "1.2-2"
+            }}
+          </h1>
+        </div>
+
+        <div class="payment-details">
+          <div class="detail-row">
+            <span>Payment reference</span>
+            <strong>{{ payment.paymentReference }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Payment gateway</span>
+            <strong>{{ payment.gateway }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Payment status</span>
+            <strong>{{ payment.status }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Expires at</span>
+            <strong>{{ payment.expiresAt | date: "mediumTime" }}</strong>
+          </div>
+        </div>
+
+        @if (payment.status === "CREATED") {
+          <div class="payment-actions">
+            <p>Choose a payment result to simulate.</p>
+
+            <button
+              type="button"
+              class="success-button"
+              [disabled]="isProcessing"
+              (click)="processPayment(true)"
+            >
+              {{
+                isProcessing ? "Processing..." : "Simulate Successful Payment"
+              }}
+            </button>
+
+            <button
+              type="button"
+              class="failure-button"
+              [disabled]="isProcessing"
+              (click)="processPayment(false)"
+            >
+              Simulate Failed Payment
+            </button>
+          </div>
+        } @else if (payment.status === "SUCCESS") {
+          <div class="payment-success">
+            <h3>✓ Payment successful!</h3>
+            <p>Your payment has been completed.</p>
+          </div>
+        } @else {
+          <div class="payment-error">
+            <strong>Payment status: {{ payment.status }}</strong>
+            <p>{{ errorMessage || "This payment is no longer available." }}</p>
+          </div>
+        }
+
+        @if (errorMessage && payment.status === "CREATED") {
+          <div class="payment-error">
+            {{ errorMessage }}
+          </div>
+        }
+      </div>
+    }
+
+    <p class="payment-footer">
+      ShowPass Demo Payment Gateway · No real money is charged.
+    </p>
+  </div>
+</div>

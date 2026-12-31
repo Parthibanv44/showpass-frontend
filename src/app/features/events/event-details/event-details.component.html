@@ -1,0 +1,149 @@
+<section class="event-details-page">
+  @if (isLoading) {
+    <div class="loading-state">Loading event details...</div>
+  } @else if (errorMessage) {
+    <div class="error-state">
+      {{ errorMessage }}
+    </div>
+  } @else if (event) {
+    <div class="event-hero">
+      <div class="event-hero-content">
+        <span class="event-category">
+          {{ event.category }}
+        </span>
+
+        <h1>{{ event.title }}</h1>
+
+        <p>{{ event.description }}</p>
+
+        <div class="event-meta">
+          <span>
+            <span class="material-icons">calendar_month</span>
+            {{ event.startDateTime | date: "EEEE, dd MMMM yyyy" }}
+          </span>
+
+          <span>
+            <span class="material-icons">schedule</span>
+            {{ event.startDateTime | date: "hh:mm a" }}
+          </span>
+
+          @if (venue) {
+            <span>
+              <span class="material-icons">location_on</span>
+              {{ venue.name }}, {{ venue.city }}
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="event-content">
+      <div class="event-about">
+        <h2>About this event</h2>
+
+        <p>{{ event.description }}</p>
+
+        @if (venue) {
+          <h2>Venue</h2>
+
+          <div class="venue-card">
+            <h3>{{ venue.name }}</h3>
+            <p>{{ venue.address }}</p>
+            <p>{{ venue.city }}, {{ venue.state }}, {{ venue.country }}</p>
+            <p>Capacity: {{ venue.capacity }}</p>
+          </div>
+        }
+      </div>
+
+      <aside class="ticket-section">
+        <h2>Choose your tickets</h2>
+
+        @if (ticketTypes.length > 0) {
+          @for (ticket of ticketTypes; track ticket.id) {
+            <div class="ticket-card">
+              <div class="ticket-info">
+                <h3>{{ ticket.name }}</h3>
+                <p>{{ ticket.description }}</p>
+
+                <span class="availability">
+                  {{ ticket.availableQuantity }} tickets available
+                </span>
+              </div>
+
+              <div class="ticket-price">
+                <strong>
+                  {{ ticket.price | currency: "INR" : "symbol" : "1.0-0" }}
+                </strong>
+              </div>
+
+              <div class="ticket-quantity">
+                <span>Quantity</span>
+
+                <div class="quantity-controls">
+                  <button
+                    type="button"
+                    (click)="decreaseQuantity(ticket.id)"
+                    [disabled]="getQuantity(ticket.id) <= 1"
+                  >
+                    −
+                  </button>
+
+                  <strong>{{ getQuantity(ticket.id) }}</strong>
+
+                  <button
+                    type="button"
+                    (click)="increaseQuantity(ticket)"
+                    [disabled]="
+                      getQuantity(ticket.id) >= ticket.maxPerOrder ||
+                      getQuantity(ticket.id) >= ticket.availableQuantity
+                    "
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div class="ticket-total">
+                <span>Total</span>
+
+                <strong>
+                  {{
+                    getTotalPrice(ticket) | currency: "INR" : "symbol" : "1.0-0"
+                  }}
+                </strong>
+              </div>
+
+              <button
+                type="button"
+                class="reserve-button"
+                [disabled]="isBooking || ticket.availableQuantity <= 0"
+                (click)="bookTicket(ticket)"
+              >
+                {{
+                  isBooking
+                    ? "Reserving..."
+                    : ticket.availableQuantity <= 0
+                      ? "Sold Out"
+                      : "Reserve Tickets"
+                }}
+              </button>
+              @if (bookingError) {
+                <div class="booking-error">
+                  {{ bookingError }}
+                </div>
+              }
+            </div>
+          }
+          @if (reservationSuccess) {
+            <div class="booking-success">
+              <strong>✓ Reservation successful!</strong>
+              <p>{{ reservationSuccess }}</p>
+            </div>
+          }
+        } @else {
+          <p>Tickets are currently unavailable.</p>
+        }
+      </aside>
+    </div>
+  }
+</section>

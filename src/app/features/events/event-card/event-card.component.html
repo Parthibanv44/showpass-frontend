@@ -1,0 +1,61 @@
+<article class="event-card">
+  <article
+    class="event-card"
+    [routerLink]="['/events', event.id]"
+    role="link"
+    tabindex="0"
+  >
+    <div class="event-image">
+      <img
+        src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800"
+        [alt]="event.title"
+      />
+
+      <span class="event-category">
+        {{ event.category }}
+      </span>
+    </div>
+
+    <div class="event-details">
+      <div class="event-date">
+        <span>{{ event.startDateTime | date: "MMM" }}</span>
+        <strong>{{ event.startDateTime | date: "dd" }}</strong>
+      </div>
+
+      <div class="event-info">
+        <h3>{{ event.title }}</h3>
+
+        <p class="event-description">
+          {{ event.description || "Join us for an amazing experience." }}
+        </p>
+
+        <p class="event-venue">
+          <span class="material-icons">location_on</span>
+
+          @if (event.venue) {
+            {{ event.venue.name }} · {{ event.venue.city }}
+          } @else {
+            Venue details unavailable
+          }
+        </p>
+      </div>
+
+      <div class="event-footer">
+        <div class="ticket-price">
+          @if (event.startingPrice !== null) {
+            <span>Starting from</span>
+            <strong>
+              {{
+                event.startingPrice
+                  | currency: "INR" : "symbol" : "1.0-0" : "en-IN"
+              }}
+            </strong>
+          } @else {
+            <span>Ticket information</span>
+            <strong>Currently unavailable</strong>
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+</article>

@@ -1,0 +1,84 @@
+<section class="confirmation-page">
+  <div class="confirmation-container">
+    <!-- Loading -->
+    <div class="state-card" *ngIf="isLoading">
+      <div class="loader"></div>
+      <h2>Preparing your tickets...</h2>
+      <p>Please wait while we retrieve your booking.</p>
+    </div>
+
+    <!-- Error -->
+    <div class="state-card error-card" *ngIf="!isLoading && errorMessage">
+      <h2>Unable to load booking</h2>
+      <p>{{ errorMessage }}</p>
+      <button class="primary-button" (click)="goToEvents()">
+        Explore Events
+      </button>
+    </div>
+
+    <!-- Booking success -->
+    <ng-container *ngIf="!isLoading && tickets.length > 0">
+      <div class="success-header">
+        <div class="success-icon">✓</div>
+        <span class="eyebrow">BOOKING CONFIRMED</span>
+        <h1>You're going!</h1>
+        <p>Your tickets are ready. Get ready for an amazing experience.</p>
+        <span class="booking-reference"> Booking ID: {{ orderId }} </span>
+      </div>
+
+      <div class="ticket-heading">
+        <div>
+          <h2>Your tickets</h2>
+          <p>{{ tickets.length }} ticket(s) confirmed</p>
+        </div>
+        <span class="ticket-count">{{ tickets.length }} Tickets</span>
+      </div>
+
+      <div class="ticket-list">
+        <article class="digital-ticket" *ngFor="let ticket of tickets">
+          <div class="ticket-main">
+            <div class="ticket-top">
+              <span class="ticket-brand">SHOW<span>PASS</span></span>
+              <span class="ticket-status">{{ ticket.status }}</span>
+            </div>
+
+            <h3>Event Admission</h3>
+            <p class="ticket-number">{{ ticket.ticketNumber }}</p>
+
+            <div class="ticket-info">
+              <div>
+                <span>Ticket ID</span>
+                <strong>{{ ticket.id }}</strong>
+              </div>
+              <div>
+                <span>Issued on</span>
+                <strong>{{ ticket.createdAt | date: "mediumDate" }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-divider">
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="ticket-qr">
+            <img
+              *ngIf="qrCodeDataUrls[ticket.id]"
+              [src]="qrCodeDataUrls[ticket.id]"
+              [alt]="'QR code for ticket ' + ticket.ticketNumber"
+              class="ticket-qr-image"
+            />
+            <p>Present your QR code at the venue</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="confirmation-actions">
+        <button class="primary-button" (click)="goToEvents()">
+          Explore More Events
+        </button>
+      </div>
+    </ng-container>
+  </div>
+</section>

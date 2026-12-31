@@ -1,0 +1,23 @@
+<section class="featured-section">
+
+  <div class="section-header">
+    <div>
+      <span class="section-tag">DON'T MISS OUT</span>
+      <h2>Featured Events</h2>
+      <p>Discover the events everyone's talking about.</p>
+    </div>
+
+    <a routerLink="/events" class="view-all">
+      View All Events →
+    </a>
+  </div>
+
+  <div class="events-grid">
+
+    @for (event of events; track event.id) {
+      <app-event-card [event]="event"></app-event-card>
+    }
+
+  </div>
+
+</section>

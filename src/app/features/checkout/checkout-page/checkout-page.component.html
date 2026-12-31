@@ -1,0 +1,118 @@
+<div class="checkout-page">
+  <div class="checkout-container">
+    <div class="checkout-header">
+      <h1>Complete your booking</h1>
+      <p>Review your reservation before proceeding.</p>
+    </div>
+
+    @if (isLoading) {
+      <div class="checkout-card">Loading your reservation...</div>
+    } @else if (errorMessage) {
+      <div class="checkout-error">
+        {{ errorMessage }}
+      </div>
+    } @else if (reservation && event && ticketType) {
+      <div class="checkout-layout">
+        <section class="checkout-card">
+          <h2>Booking details</h2>
+
+          <h3>{{ event.title }}</h3>
+          <p>{{ ticketType.name }}</p>
+
+          <div class="detail-row">
+            <span>Quantity</span>
+            <strong>{{ reservation.quantity }} tickets</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Unit price</span>
+            <strong>{{
+              ticketType.price | currency: "INR" : "symbol" : "1.0-2"
+            }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Reservation status</span>
+            <strong class="active-status">{{ reservation.status }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Reservation expires</span>
+            <strong>{{ reservation.expiresAt | date: "mediumTime" }}</strong>
+          </div>
+          <div class="countdown-section">
+            <div class="countdown-header">
+              <span>Time remaining</span>
+
+              <strong [class.expired]="isReservationExpired">
+                {{ isReservationExpired ? "Expired" : formattedTime }}
+              </strong>
+            </div>
+
+            @if (!isReservationExpired) {
+              <p>Complete your booking before your reservation expires.</p>
+            } @else {
+              <p class="expired-message">
+                Your reservation has expired. Please reserve tickets again.
+              </p>
+            }
+          </div>
+        </section>
+
+        <section class="checkout-card order-summary">
+          <h2>Order summary</h2>
+
+          <div class="detail-row">
+            <span>Subtotal</span>
+            <strong>{{
+              subtotal | currency: "INR" : "symbol" : "1.2-2"
+            }}</strong>
+          </div>
+
+          <div class="promo-section">
+            <label for="promoCode">Promo code (optional)</label>
+            <input
+              id="promoCode"
+              type="text"
+              [(ngModel)]="promoCode"
+              placeholder="Enter promo code"
+            />
+          </div>
+
+          @if (errorMessage) {
+            <div class="checkout-error">
+              {{ errorMessage }}
+            </div>
+          }
+
+          <button
+            type="button"
+            class="checkout-button"
+            [disabled]="isCreatingOrder || isReservationExpired"
+            (click)="createOrder()"
+          >
+            {{
+              isReservationExpired
+                ? "Reservation Expired"
+                : isCreatingOrder
+                  ? "Creating order..."
+                  : "Place Order"
+            }}
+          </button>
+
+          @if (order) {
+            <div class="order-success">
+              <strong>Order created successfully!</strong>
+              <p>Order ID: {{ order.id }}</p>
+              <p>
+                Total:
+                {{ order.totalAmount | currency: "INR" : "symbol" : "1.2-2" }}
+              </p>
+              <p>Status: {{ order.status }}</p>
+            </div>
+          }
+        </section>
+      </div>
+    }
+  </div>
+</div>
